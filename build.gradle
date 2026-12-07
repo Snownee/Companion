@@ -43,7 +43,7 @@ dependencies {
     implementation annotationProcessor("maven.modrinth:kiwi:${project.kiwi_version}+fabric")
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
-    implementation "maven.modrinth:indypets:1.5.3-26.1.1"
+    implementation "maven.modrinth:indypets:1.5.8-26.2"
 }
 
 loom {
@@ -96,8 +96,6 @@ publishMods {
         server = true
         accessToken = providers.environmentVariable("CURSE_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi-fabric")
         optional("cloth-config")
     }
@@ -105,8 +103,6 @@ publishMods {
         projectId = "4w0EzGRW"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add(minecraft_version)
-        minecraftVersions.add("26.1")
-        minecraftVersions.add("26.1.1")
         requires("kiwi")
         optional("cloth-config")
     }

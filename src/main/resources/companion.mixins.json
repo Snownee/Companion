@@ -8,7 +8,6 @@
 		"EntityMixin",
 		"GoalSelectorMixin",
 		"LivingEntityMixin",
-		"MobAccess",
 		"MobMixin",
 		"PersistentEntitySectionManagerMixin",
 		"PlayerListMixin",

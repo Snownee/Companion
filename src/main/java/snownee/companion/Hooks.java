@@ -28,7 +28,6 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Enemy;
@@ -46,7 +45,6 @@ import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import snownee.companion.mixin.MobAccess;
 import snownee.companion.mixin.TamableAnimalAccess;
 import snownee.kiwi.loader.Platform;
 
@@ -137,9 +135,9 @@ public class Hooks {
 			BlockPos blockPos,
 			@Nullable Boolean canFly,
 			@Nullable Entity owner) {
-		boolean _canFly = canFly != null ?
-				canFly :
-				pet instanceof FlyingAnimal || pet instanceof TamableAnimalAccess tamable && tamable.callCanFlyToOwner();
+		// FlyingAnimal was removed in 26.2; TamableAnimal#canFlyToOwner (overridden by Parrot) is the only
+		// remaining way for a tamed pet to declare that it can fly to its owner.
+		boolean _canFly = canFly != null ? canFly : pet instanceof TamableAnimalAccess tamable && tamable.callCanFlyToOwner();
 		AABB box = owner == null ? null : owner.getBoundingBox();
 		Vec3 ownerFacing = null;
 		if (owner instanceof LivingEntity living) {
@@ -314,7 +312,7 @@ public class Hooks {
 		}
 		return FOLLOWABLE_CACHE.computeIfAbsent(
 				pet.getClass(), _ -> {
-					for (WrappedGoal goal : ((MobAccess) pet).getGoalSelector().getAvailableGoals()) {
+					for (WrappedGoal goal : pet.getGoalSelector().getAvailableGoals()) {
 						if (goal.getGoal() instanceof FollowOwnerGoal) {
 							return true;
 						}

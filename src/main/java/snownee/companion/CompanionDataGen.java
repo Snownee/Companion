@@ -26,7 +26,7 @@ public class CompanionDataGen implements DataGeneratorEntrypoint {
 
 		@Override
 		protected void addTags(HolderLookup.Provider provider) {
-			valueLookupBuilder(Companion.CHARGED_RANGED_WEAPONS).add(Items.TRIDENT).forceAddTag(ConventionalItemTags.CROSSBOW_TOOLS);
+			builder(Companion.CHARGED_RANGED_WEAPONS).add(Items.TRIDENT.builtInRegistryHolder().key()).forceAddTag(ConventionalItemTags.CROSSBOW_TOOLS);
 		}
 	}
 }
