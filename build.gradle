@@ -43,7 +43,7 @@ dependencies {
     implementation annotationProcessor("maven.modrinth:kiwi:${project.kiwi_version}+fabric")
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
-    implementation "maven.modrinth:indypets:1.5.8-26.2"
+    implementation "maven.modrinth:indypets:1.5.8-26.3"
 }
 
 loom {

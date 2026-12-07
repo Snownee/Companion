@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -274,7 +275,7 @@ public class Hooks {
 					BlockPos pos = owner.blockPosition();
 					teleportWithRandomOffset(entity, level, pos, null, owner).ifPresentOrElse(
 							vec -> entity.teleportTo(vec.x, vec.y, vec.z), () -> {
-								if (!entity.randomTeleport(pos.getX(), pos.getY(), pos.getZ(), false) &&
+								if (!entity.randomTeleport(pos.getX(), pos.getY(), pos.getZ(), false, BlockTags.DANGEROUS_FOR_TELEPORTATION) &&
 										CompanionCommonConfig.logIfTeleportingFailed) {
 									Companion.LOGGER.warn(
 											"Failed to teleport {}({}) from {} {} to {}",
