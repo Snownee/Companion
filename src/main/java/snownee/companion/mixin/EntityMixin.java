@@ -27,7 +27,7 @@ import snownee.companion.Hooks;
 public class EntityMixin {
 
 	@Inject(at = @At("HEAD"), method = "checkFallDamage")
-	private void companion_checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci) {
+	private void companion_checkFallDamage(boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci) {
 		Entity entity = (Entity) (Object) this;
 		if (onGround && CompanionCommonConfig.shoulderDismountSmartMode && !entity.level().isClientSide() && entity.fallDistance > 0 &&
 				entity instanceof Player) {

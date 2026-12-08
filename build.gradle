@@ -43,7 +43,9 @@ dependencies {
     implementation annotationProcessor("maven.modrinth:kiwi:${project.kiwi_version}+fabric")
 //    implementation fileTree(dir: "libs", include: ["*.jar"])
 //    annotationProcessor fileTree(dir: "libs", include: ["*.jar"])
-    implementation "maven.modrinth:indypets:1.5.8-26.3"
+// indypets has no 26.4 build yet; compile against the 26.3 artifact only, otherwise the dev runtime
+// crashes on world load (IndyPets 26.3 calls IdentifierArgument#id, removed in 26.4)
+    compileOnly "maven.modrinth:indypets:1.5.8-26.3"
 }
 
 loom {
