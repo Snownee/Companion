@@ -46,15 +46,15 @@ import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import snownee.companion.mixin.MobAccess;
 import snownee.companion.mixin.TamableAnimalAccess;
-import snownee.kiwi.loader.Platform;
 
 public class Hooks {
 
 	public static final Object2BooleanMap<Class<?>> FOLLOWABLE_CACHE = new Object2BooleanOpenHashMap<>();
 	public static boolean traveling;
-	public static boolean indyPets = Platform.isModLoaded("indypets");
+	public static boolean indyPets = ModList.get().isLoaded("indypets");
 
 	public static void onTeleport(ServerPlayer player, ServerLevel to, ServerLevel from, TeleportType teleportType) {
 		if (teleportType == TeleportType.ReturnFromEnd) {
