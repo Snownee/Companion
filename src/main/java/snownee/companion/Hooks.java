@@ -12,6 +12,7 @@ import com.lizin5ths.indypets.util.IndyPetsUtil;
 
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
 import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,13 +47,12 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import snownee.companion.mixin.TamableAnimalAccess;
-import snownee.kiwi.loader.Platform;
 
 public class Hooks {
 
 	public static final Object2BooleanMap<Class<?>> FOLLOWABLE_CACHE = new Object2BooleanOpenHashMap<>();
 	public static boolean traveling;
-	public static boolean indyPets = Platform.isModLoaded("indypets");
+	public static boolean indyPets = FabricLoader.getInstance().isModLoaded("indypets");
 
 	public static void onTeleport(ServerPlayer player, ServerLevel to, ServerLevel from, TeleportType teleportType) {
 		if (teleportType == TeleportType.ReturnFromEnd) {
